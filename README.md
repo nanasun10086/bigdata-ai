@@ -15,11 +15,9 @@ bigdata-ai/
 ├── notes/             # 课堂笔记
 ├── data/              # 数据集(默认不入库,体积大或敏感)
 ├── .workbuddy/
-│   └── skills/        # WorkBuddy 项目级 Skill（本地能力封装）
-│       ├── concept-learning-generator/
-│       │   └── SKILL.md    # 概念学习资料生成 Skill
-│       └── concept-learning-skill/
-│           └── SKILL.md    # 概念学习资料生成 Skill（副本）
+│   └── skills/
+│       └── concept-learning-generator/
+│           └── SKILL.md    # 概念学习资料生成 Skill
 └── learning-materials/      # 概念学习产出物（本仓库新增用途）
     ├── concept_agent.html           # 概念学习资料 · Agent
     ├── concept_llm_context.html     # 概念学习资料 · 大模型的上下文
@@ -34,19 +32,17 @@ bigdata-ai/
 > 本仓库同时作为 **「概念学习资料生成 Skill」** 的开发与产出空间：
 > 用一个通用 Skill，把任意一个新概念生成结构化的《概念学习资料》，并沉淀成可复习、可分享的文档。
 
-### 🎯 仓库用途（概念学习部分）
-- **承载一个通用 Skill**：`concept-learning-skill`，能接收任意新概念（技术 / 科学 / 经济 / 架构 / 抽象概念均可）作为输入。
-- **沉淀学习产出物**：把生成的学习资料（HTML / MD）统一存放在 `learning-materials/`。
-- **演示三者关系**：`concept-relationship.md` 用 Mermaid 图解 Agent、上下文、Skill 的协作关系。
+### 🎯 仓库用途(概念学习部分)
+- **承载一个通用 Skill**:`concept-learning-generator`,能接收任意新概念(技术 / 科学 / 经济 / 架构 / 抽象概念均可)作为输入。
+- **沉淀学习产出物**:把生成的学习资料(HTML / MD)统一存放在 `learning-materials/`。
+- **演示三者关系**:`concept-relationship.md` 用 Mermaid 图解 Agent、上下文、Skill 的协作关系。
 
 ### 🗂️ Skill 存放路径
 | 用途 | 路径 |
 |------|------|
-| 项目级 Skill（本仓库内可被识别） | `.workbuddy/skills/concept-learning-generator/SKILL.md` |
-| 项目级 Skill（按用户指定名另存） | `.workbuddy/skills/concept-learning-skill/SKILL.md` |
+| 项目级 Skill(本仓库内可被识别) | `.workbuddy/skills/concept-learning-generator/SKILL.md` |
 
-> 两份 `SKILL.md` 内容一致(已通过 `diff` 校验)。其 YAML `name` 均为 `concept-learning-generator`,
-> 内含:适用场景 / 输入信息 / 六步生成 SOP / 固定六段式输出结构 / 资料来源要求 / 自检清单。
+> Skill 含 YAML `name` + `description` 元数据,内含:适用场景 / 输入信息 / 六步生成 SOP / 固定六段式输出结构 / 资料来源要求 / 自检清单。
 >
 > ✅ Skill 文件已随本仓库 commit 与 push(在 `.workbuddy/skills/` 下),可被 `git clone` 后直接复用。
 
