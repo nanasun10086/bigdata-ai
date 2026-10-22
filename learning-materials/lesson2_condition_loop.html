@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python 第 2 课 · 条件与循环</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --line:#e6e9ef; --brand:#0f6e56; --brand-soft:#e1f5ee;
+    --accent:#185fa5; --accent-soft:#e6f1fb; --warn:#e8590c; --warn-soft:#fff4e6;
+    --code:#f1f3f5; --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.75}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 20px 80px}
+  .hero{background:linear-gradient(135deg,#0f6e56 0%,#1d9e75 60%,#5dcf9d 120%);color:#fff;border-radius:16px;padding:36px 34px;margin-bottom:30px;box-shadow:var(--shadow)}
+  .hero .kicker{font-size:13px;letter-spacing:2px;opacity:.85;margin-bottom:6px}
+  .hero h1{margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:.5px}
+  .hero p{margin:0;font-size:15px;opacity:.93;line-height:1.7}
+  .hero .badges{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .hero .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:12.5px}
+  h2{font-size:23px;margin:40px 0 6px;padding-bottom:10px;border-bottom:3px solid var(--brand-soft);display:flex;align-items:center;gap:12px}
+  h2 .num{background:var(--brand);color:#fff;font-size:15px;width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  h3{font-size:18px;margin:26px 0 10px;color:var(--brand)}
+  p{margin:10px 0}
+  .lead{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:16px 20px;margin:16px 0;font-size:15.5px}
+  .lead b.one-liner{display:block;font-size:19px;margin-bottom:6px;color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0;box-shadow:var(--shadow)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .tile .t{font-weight:700;color:var(--ink);margin-bottom:6px}
+  .tile p{margin:0;font-size:14px;color:var(--sub)}
+  .tag{font-size:12px;padding:2px 10px;border-radius:999px;font-weight:600}
+  .tag.high{background:var(--accent-soft);color:var(--accent)}
+  .tag.mid{background:var(--brand-soft);color:var(--brand)}
+  code{background:var(--code);padding:2px 7px;border-radius:6px;font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-size:.92em}
+  pre{background:#282c34;color:#e6e6e6;border-radius:12px;padding:16px 20px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+  pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--card);box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
+  th,td{border:1px solid var(--line);padding:11px 14px;text-align:left;font-size:14px;vertical-align:top}
+  th{background:#f0f2f7;font-weight:700}
+  ul,ol{padding-left:22px}
+  li{margin:6px 0}
+  .note{background:var(--warn-soft);border-left:4px solid var(--warn);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0;font-size:14.5px}
+  .source{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px;margin:10px 0}
+  .source li{font-size:14.5px}
+  .source a{color:var(--brand);text-decoration:none;word-break:break-all}
+  .source a:hover{text-decoration:underline}
+  .qa{border:1px solid var(--line);border-radius:12px;padding:4px 20px;margin:12px 0;background:var(--card)}
+  .qa details summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;position:relative}
+  .qa details summary::after{content:"＋";position:absolute;right:0;color:var(--brand);font-weight:800}
+  .qa details[open] summary::after{content:"－"}
+  .qa .ans{padding:0 0 16px;font-size:14.5px;color:var(--sub);border-top:1px dashed var(--line)}
+  .qa .ans b{color:var(--ink)}
+  .vs{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0}
+  .vs .head{display:flex;background:#f0f2f7;font-weight:700;font-size:13.5px}
+  .vs .head div{padding:9px 14px;flex:1;text-align:center}
+  .vs .head div:first-child{background:var(--brand);color:#fff}
+  .vs .row{display:flex;border-top:1px solid var(--line);font-size:13.5px}
+  .vs .row div{padding:9px 14px;flex:1}
+  .vs .row div:first-child{flex:0 0 110px;background:#f7f8fb;font-weight:600;color:var(--sub)}
+  .back{position:fixed;bottom:24px;right:24px;background:var(--brand);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(15,110,86,.4)}
+  .foot{text-align:center;color:#98a1b0;font-size:13px;margin-top:50px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Python 基础 · 第 2 课 / 共 4 课</div>
+    <h1>条件与循环</h1>
+    <p>让程序"会判断、会重复"：根据不同情况走不同分支，把重复的工作交给电脑——这是程序从"直筒子"变成"有脑子"的关键一步。</p>
+    <div class="badges"><span class="badge">if / else</span><span class="badge">for 循环</span><span class="badge">while 循环</span><span class="badge">break / continue</span></div>
+  </div>
+
+  <h2><span class="num">01</span>个人解释 Personal Explanation</h2>
+  <div class="lead">
+    <b class="one-liner">一句话：if 让程序"看情况走不同的路"，循环让程序"把同一件事重复做很多遍"。</b>
+    上节课的程序都是从头一口气跑到尾，不会拐弯、不会重复。真实的程序需要"如果成绩及格就输出通过，否则输出不及格"，需要"把 100 个数据挨个处理一遍"。if 和循环，就是给程序装上这两个能力。
+  </div>
+  <p>两个核心心智模型：<b>判断</b>是"先问一个对/错的问题（<code>True/False</code>），再决定走哪条路"；<b>循环</b>是"设定一个范围或条件，让电脑在这个范围内反复干活，直到该停"。这两件事，正是后续 AI 处理"一批数据"的底层动作——情感分析本质上就是"对每一条评论循环判断：这是好评还是差评"。</p>
+  <div class="card">
+    <h3>一个生活化类比 🚦</h3>
+    <p><b>if</b> 像红绿灯：绿灯走、红灯停、黄灯减速——按"条件"决定"动作"。<b>for 循环</b> 像老师点名：从名单第一个点到最后一个，每个人做同样一件事（答"到"）。<b>while 循环</b> 像自动售货机补货：只要"库存不足"这个条件还成立，就继续补，直到补够为止。</p>
+  </div>
+  <div class="note"><b>个人倾向（可讨论）：</b>新手学循环，我强烈建议先吃透 <code>for + range</code> 这一种最常用的，把 while 放在"需要不知道次数、靠条件停"的场景才用。很多人一开始就死磕 while，结果死在死循环上，挫败感拉满。掌握一种就够用很久，贪多反而乱。</div>
+
+  <h2><span class="num">02</span>核心机制 Core Mechanism</h2>
+  <h3>零件清单</h3>
+  <div class="grid">
+    <div class="tile"><div class="t">if / elif / else</div><p>按条件分多路，从上到下，命中一条即停止。</p></div>
+    <div class="tile"><div class="t">比较与逻辑</div><p><code>&gt; &lt; == !=</code> 比较；<code>and or not</code> 组合条件。</p></div>
+    <div class="tile"><div class="t">for + range</div><p>遍历一个范围或序列，次数确定。</p></div>
+    <div class="tile"><div class="t">while</div><p>只要条件成立就循环，需靠变量改变让条件最终不成立。</p></div>
+    <div class="tile"><div class="t">break</div><p>立即跳出整个循环。</p></div>
+    <div class="tile"><div class="t">continue</div><p>跳过本轮剩余代码，进入下一轮。</p></div>
+  </div>
+  <h3>一个最小 walk-through 示例 🧪</h3>
+  <div class="card">
+    <p><b>需求：</b>输入分数，输出等级（≥90 优秀 / ≥60 及格 / 其余不及格）。</p>
+    <pre><code>score = int(input("请输入分数："))
+
+if score >= 90:
+    print("优秀")
+elif score >= 60:
+    print("及格")
+else:
+    print("不及格")</code></pre>
+    <p><b>走一遍：</b>输入 85 → 先判 <code>85&gt;=90</code> 为假 → 再看 <code>85&gt;=60</code> 为真 → 输出"及格"，结束（不会再判 else）。注意 <code>elif</code> 只有在前面的条件都为假时才被检查，这就是"从上到下命中即停"。</p>
+  </div>
+  <h3>循环示例：九九乘法表（嵌套 for）</h3>
+  <pre><code>for i in range(1, 10):          # 外层：1 到 9（注意 range 不包含 10）
+    for j in range(1, i + 1):    # 内层：1 到 i
+        print(f"{j}×{i}={i*j}", end="\t")
+    print()                      # 换行</code></pre>
+  <p>这是经典的"循环套循环"练习，能帮你直观理解 <code>range</code> 的边界（<code>range(1,10)</code> 只到 9）和嵌套循环的执行顺序。</p>
+
+  <h2><span class="num">03</span>应用场景 Use Cases</h2>
+  <div class="grid">
+    <div class="tile"><div class="t">成绩/等级判定 <span class="tag high">高频</span></div><p>分数→等级、年龄→票型，几乎所有"分情况"的需求都用 if。</p></div>
+    <div class="tile"><div class="t">批量处理数据 <span class="tag high">高频</span></div><p>for 遍历一批数据逐个处理，是数据分析/AI 的核心动作。</p></div>
+    <div class="tile"><div class="t">猜数字/重试 <span class="tag mid">典型</span></div><p>while 实现"猜不对就一直猜"，直到条件满足才停。</p></div>
+    <div class="tile"><div class="t">过滤与跳过 <span class="tag mid">典型</span></div><p>遍历中遇到特殊项用 continue 跳过、用 break 提前结束。</p></div>
+  </div>
+  <div class="note"><b>何时该用 / 何时别硬用：</b>次数已知用 for、次数未知靠条件停用 while；能提前退出就用 break。别把 while 用在明明次数确定的场景——那只会增加死循环风险。</div>
+
+  <h2><span class="num">04</span>边界辨析 Boundary & Distinctions</h2>
+  <h3>与易混淆概念对比</h3>
+  <div class="vs">
+    <div class="head"><div>维度</div><div>for 循环</div><div>while 循环</div></div>
+    <div class="row"><div>适用</div><div>次数已知（如 1~10）</div><div>次数未知，靠条件停</div></div>
+    <div class="row"><div>死循环风险</div><div>低（范围有限）</div><div>高（条件忘更新就死循环）</div></div>
+    <div class="row"><div>典型</div><div><code>for i in range(10)</code></div><div><code>while n &gt; 0</code></div></div>
+  </div>
+  <div class="vs">
+    <div class="head"><div>维度</div><div>break</div><div>continue</div></div>
+    <div class="row"><div>作用</div><div>终止整个循环</div><div>跳过本轮，继续下一轮</div></div>
+    <div class="row"><div>类比</div><div>放学（彻底结束）</div><div>这一题不会，跳过做下一题</div></div>
+  </div>
+  <h3>新手误区 / 直觉陷阱</h3>
+  <ul>
+    <li><b>误区：<code>range(1,10)</code> 包含 10。</b>它只到 9，区间是"左闭右开"。</li>
+    <li><b>误区：<code>=</code> 和 <code>==</code> 混用。</b>判断相等必须用双等号，写成单等号会把值覆盖掉。</li>
+    <li><b>误区：while 忘了更新条件。</b>没有让条件变假的步骤，就会无限循环（死循环）。</li>
+  </ul>
+
+  <h2><span class="num">05</span>来源链接 Sources</h2>
+  <p class="lead">本课为基础语法，属稳定通用知识。核验日期：<b>2026-09-23</b>。</p>
+  <div class="source">
+    <ul>
+      <li><a href="https://docs.python.org/zh-cn/3/tutorial/controlflow.html">Python 官方教程 · 控制流（if / for / range）</a> —— if、for、range 的权威说明。</li>
+      <li><a href="https://docs.python.org/zh-cn/3/reference/compound_stmts.html#the-if-statement">Python 官方文档 · if 语句</a> —— if/elif/else 语法。</li>
+      <li><a href="https://docs.python.org/zh-cn/3/reference/compound_stmts.html#the-while-statement">Python 官方文档 · while 语句</a> —— while 与 break/continue 语义。</li>
+      <li><a href="https://docs.python.org/zh-cn/3/library/stdtypes.html#range">Python 官方文档 · range 类型</a> —— range 边界"左闭右开"的说明。</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">06</span>学习回顾自测 Quiz</h2>
+  <div class="qa"><details><summary>1. 用自己的话解释：<code>elif</code> 和"再写一个独立的 if"有什么区别？</summary><div class="ans"><b>参考答案：</b>用 <code>if/elif/else</code> 是一整条"分支链"，从上到下检查，命中一个就整体结束，只会走进其中一条。而写两个独立的 <code>if</code>，两个都会各自判断、可能都执行。比如分数 95，用 elif 只会打印一次"优秀"；用两个独立 if 可能同时满足多个条件、打印多行。</div></details></div>
+  <div class="qa"><details><summary>2. 场景判断题：<code>for i in range(3)</code> 会循环几次？依次输出 i 是多少？</summary><div class="ans"><b>参考答案：</b>3 次，i 依次是 0、1、2。range(3) 表示从 0 开始、到 3 为止（不含 3），共 3 个数。这是"左闭右开"的体现。</div></details></div>
+  <div class="qa"><details><summary>3. 深入理解题：写一个 while 循环容易死循环，写出两条能有效避免死循环的做法。</summary><div class="ans"><b>参考答案：</b>① 循环体内必须有能"改变条件"的语句，例如计数器 <code>n = n + 1</code>，让条件最终变假；② 明确一个终止出口，例如满足某条件就 <code>break</code>。此外，不确定次数的重复尽量优先考虑 for 而非 while。</div></details></div>
+
+  <div class="foot">由 concept-learning-skill 生成 · Python 基础 4 课系列 · 第 2/4 课 · 六段式结构 · 来源链接见第五章</div>
+  <button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</div>
+</body>
+</html>

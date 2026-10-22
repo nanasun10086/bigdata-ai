@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python 第 1 课 · 变量与输入输出</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --line:#e6e9ef; --brand:#185fa5; --brand-soft:#e6f1fb;
+    --accent:#0ca678; --accent-soft:#e6faf2; --warn:#e8590c; --warn-soft:#fff4e6;
+    --code:#f1f3f5; --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.75}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 20px 80px}
+  .hero{background:linear-gradient(135deg,#185fa5 0%,#378add 60%,#5aa5ef 120%);color:#fff;border-radius:16px;padding:36px 34px;margin-bottom:30px;box-shadow:var(--shadow)}
+  .hero .kicker{font-size:13px;letter-spacing:2px;opacity:.85;margin-bottom:6px}
+  .hero h1{margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:.5px}
+  .hero p{margin:0;font-size:15px;opacity:.93;line-height:1.7}
+  .hero .badges{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .hero .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:12.5px}
+  h2{font-size:23px;margin:40px 0 6px;padding-bottom:10px;border-bottom:3px solid var(--brand-soft);display:flex;align-items:center;gap:12px}
+  h2 .num{background:var(--brand);color:#fff;font-size:15px;width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  h3{font-size:18px;margin:26px 0 10px;color:var(--brand)}
+  p{margin:10px 0}
+  .lead{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:16px 20px;margin:16px 0;font-size:15.5px}
+  .lead b.one-liner{display:block;font-size:19px;margin-bottom:6px;color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0;box-shadow:var(--shadow)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .tile .t{font-weight:700;color:var(--ink);margin-bottom:6px}
+  .tile p{margin:0;font-size:14px;color:var(--sub)}
+  .tag{font-size:12px;padding:2px 10px;border-radius:999px;font-weight:600}
+  .tag.high{background:var(--accent-soft);color:var(--accent)}
+  .tag.mid{background:var(--brand-soft);color:var(--brand)}
+  code{background:var(--code);padding:2px 7px;border-radius:6px;font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-size:.92em}
+  pre{background:#282c34;color:#e6e6e6;border-radius:12px;padding:16px 20px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+  pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--card);box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
+  th,td{border:1px solid var(--line);padding:11px 14px;text-align:left;font-size:14px;vertical-align:top}
+  th{background:#f0f2f7;font-weight:700}
+  ul,ol{padding-left:22px}
+  li{margin:6px 0}
+  .note{background:var(--warn-soft);border-left:4px solid var(--warn);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0;font-size:14.5px}
+  .source{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px;margin:10px 0}
+  .source li{font-size:14.5px}
+  .source a{color:var(--brand);text-decoration:none;word-break:break-all}
+  .source a:hover{text-decoration:underline}
+  .qa{border:1px solid var(--line);border-radius:12px;padding:4px 20px;margin:12px 0;background:var(--card)}
+  .qa details summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;position:relative}
+  .qa details summary::after{content:"＋";position:absolute;right:0;color:var(--brand);font-weight:800}
+  .qa details[open] summary::after{content:"－"}
+  .qa .ans{padding:0 0 16px;font-size:14.5px;color:var(--sub);border-top:1px dashed var(--line)}
+  .qa .ans b{color:var(--ink)}
+  .vs{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0}
+  .vs .head{display:flex;background:#f0f2f7;font-weight:700;font-size:13.5px}
+  .vs .head div{padding:9px 14px;flex:1;text-align:center}
+  .vs .head div:first-child{background:var(--brand);color:#fff}
+  .vs .row{display:flex;border-top:1px solid var(--line);font-size:13.5px}
+  .vs .row div{padding:9px 14px;flex:1}
+  .vs .row div:first-child{flex:0 0 110px;background:#f7f8fb;font-weight:600;color:var(--sub)}
+  .back{position:fixed;bottom:24px;right:24px;background:var(--brand);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(24,95,165,.4)}
+  .foot{text-align:center;color:#98a1b0;font-size:13px;margin-top:50px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Python 基础 · 第 1 课 / 共 4 课</div>
+    <h1>变量与输入输出</h1>
+    <p>让程序"开口说话"：学会把数据装进变量、把结果打印出来、让用户能输入信息——这是写任何 Python 程序的第一步。</p>
+    <div class="badges"><span class="badge">变量</span><span class="badge">数据类型</span><span class="badge">print / input</span><span class="badge">缩进</span></div>
+  </div>
+
+  <h2><span class="num">01</span>个人解释 Personal Explanation</h2>
+  <div class="lead">
+    <b class="one-liner">一句话：变量是"贴了标签的盒子"，装着数据；print 把盒子里的东西亮出来，input 把用户敲的字装进去。</b>
+    程序本质上就是"拿数据 → 处理数据 → 显示结果"。变量负责"装数据"，print 和 input 负责"把数据拿进来、送出去"。这三样会了，你就能写出能跟人互动的第一行程序。
+  </div>
+  <p>理解变量，最重要的一句话是：<b><code>=</code> 不是"等于"，而是"把右边的东西放进左边的盒子"</b>。这是零基础最容易卡住的地方。当你在心里默念"把 20 放进名叫 age 的盒子"，而不是"age 等于 20"，很多困惑会立刻消失。</p>
+  <div class="card">
+    <h3>一个生活化类比 📦</h3>
+    <p>想象你有一排贴了标签的空盒子：一个盒子贴"年龄"，一个贴"名字"，一个贴"价格"。<code>age = 20</code> 就是把数字 20 塞进"年龄"盒子。之后你说"看看 age 盒子"，它就掏出 20 给你看。盒子可以反复换内容（<code>age = 21</code> 就是倒掉旧的、装进 21），所以叫"变量"——内容会变，标签不变。</p>
+  </div>
+  <div class="note"><b>个人倾向（可讨论）：</b>我认为初学者最该早建立的，不是背语法，而是"变量=盒子、类型=盒子能装什么货"这个心智模型。一旦这个模型立住，后面学列表、字典（都是"更大号的盒子"）会顺畅很多。反之，死记 <code>=</code> 的写法却不懂含义，迟早要还债。</div>
+
+  <h2><span class="num">02</span>核心机制 Core Mechanism</h2>
+  <p>一条最简程序由三件事串起来：<b>存（变量）→ 取（运算/拼装）→ 示（输出）</b>。本课涉及的"黑箱内部"主要有这几个零件。</p>
+  <h3>零件清单</h3>
+  <div class="grid">
+    <div class="tile"><div class="t">变量与赋值</div><p><code>name = "小明"</code> —— 把字符串放进 name 盒子。</p></div>
+    <div class="tile"><div class="t">三种核心类型</div><p><code>int</code> 整数、<code>float</code> 小数、<code>str</code> 字符串。</p></div>
+    <div class="tile"><div class="t">print 输出</div><p>把内容打印到屏幕，可同时输出多项。</p></div>
+    <div class="tile"><div class="t">input 输入</div><p>暂停程序，等用户敲回车，返回一段字符串。</p></div>
+    <div class="tile"><div class="t">类型转换</div><p><code>int()</code> / <code>float()</code> / <code>str()</code> 在类型间转换。</p></div>
+    <div class="tile"><div class="t">缩进</div><p>Python 用缩进划分代码块，同一块必须对齐。</p></div>
+  </div>
+  <h3>一个最小 walk-through 示例 🧪</h3>
+  <div class="card">
+    <p><b>需求：</b>输入姓名和年龄，输出一句"XXX 今年 N 岁"。</p>
+    <pre><code>name = input("请输入你的名字：")   # input 返回字符串，放进 name 盒子
+age = input("请输入你的年龄：")    # 注意：这里拿到的 age 也是字符串！
+age = int(age)                     # 把字符串转成整数，才能参与运算
+
+print("你好，" + name + "！")
+print(name + " 今年 " + str(age) + " 岁")</code></pre>
+    <p><b>输出（假设输入 小明 / 20）：</b></p>
+    <pre><code>你好，小明！
+小明 今年 20 岁</code></pre>
+    <p><b>关键点：</b>第 2 行的 <code>age</code> 本来是字符串 <code>"20"</code>，第 3 行转成整数 <code>20</code>，最后输出前又转回字符串 <code>str(age)</code>——因为字符串和整数不能直接 <code>+</code> 拼接。这个"类型不匹配"是最常见的报错来源。</p>
+  </div>
+  <h3>更优雅的写法：f-string</h3>
+  <pre><code>name = input("请输入你的名字：")
+age = int(input("请输入你的年龄："))
+
+print(f"你好，{name}！你今年 {age} 岁。")   # f-string 自动把变量塞进字符串</code></pre>
+  <p>f-string（<code>f"..."</code>）是 Python 3 里最推荐、也最不容易出错的字符串拼装方式——你不需要手动转类型、不用操心 <code>+</code> 号。</p>
+
+  <h2><span class="num">03</span>应用场景 Use Cases</h2>
+  <div class="grid">
+    <div class="tile"><div class="t">自我介绍脚本 <span class="tag high">高频</span></div><p>输入名字/年龄/城市，输出一句完整介绍——本课练习，也是理解"输入→处理→输出"的模板。</p></div>
+    <div class="tile"><div class="t">简单计算器 <span class="tag high">高频</span></div><p>输入两个数，输出加减乘除结果。体现 <code>input</code> 拿字符串后必须 <code>int()/float()</code> 转换。</p></div>
+    <div class="tile"><div class="t">数据采集入口 <span class="tag mid">典型</span></div><p>AI/数据分析里，第一步常是"读入一批数据"；input 是最基础的交互式读入方式。</p></div>
+    <div class="tile"><div class="t">调试输出 <span class="tag mid">典型</span></div><p>用 <code>print</code> 打印中间变量，检查程序哪一步算错了——新手最实用的排查手段。</p></div>
+  </div>
+  <div class="note"><b>何时该用 / 何时别硬用：</b>本课的 <code>input</code> 适合"人机交互"场景；但如果数据来自文件（几百行），别用 input 一行行输，那要等第 4 课学文件读写。先把"变量+类型+输出"这个底座立稳。</div>
+
+  <h2><span class="num">04</span>边界辨析 Boundary & Distinctions</h2>
+  <h3>与易混淆概念对比</h3>
+  <div class="vs">
+    <div class="head"><div>维度</div><div>赋值 =</div><div>相等判断 ==</div></div>
+    <div class="row"><div>含义</div><div>把右边放进左边</div><div>判断两边是否相等</div></div>
+    <div class="row"><div>结果</div><div>执行动作，无返回值</div><div>得到 True / False</div></div>
+    <div class="row"><div>例子</div><div><code>age = 20</code></div><div><code>age == 20</code></div></div>
+    <div class="row"><div>常见错误</div><div>判断时误写成 =，导致把值覆盖掉</div><div>——</div></div>
+  </div>
+  <div class="vs">
+    <div class="head"><div>维度</div><div>字符串 str</div><div>整数 int</div></div>
+    <div class="row"><div>长相</div><div><code>"20"</code>（带引号）</div><div><code>20</code>（不带引号）</div></div>
+    <div class="row"><div>能否运算</div><div>只能拼接，不能加减</div><div>可加减乘除</div></div>
+    <div class="row"><div>来源</div><div>input() 返回的就是它</div><div>需 int() 转换得到</div></div>
+  </div>
+  <h3>新手误区 / 直觉陷阱</h3>
+  <ul>
+    <li><b>误区：<code>=</code> 是"等于"。</b>它是"赋值"，方向是从右到左，别读反。</li>
+    <li><b>误区：<code>input()</code> 拿到的是数字。</b>它永远返回字符串，做加法前必须先 <code>int()</code>/<code>float()</code>。</li>
+    <li><b>误区：缩进可有可无。</b>Python 里缩进是语法的一部分，不一致会直接报错（本课先记住"同层对齐"即可，具体用处在第 2 课展开）。</li>
+  </ul>
+
+  <h2><span class="num">05</span>来源链接 Sources</h2>
+  <p class="lead">本课为基础语法，属稳定通用知识，以下为权威参考。核验日期：<b>2026-09-23</b>。</p>
+  <div class="source">
+    <ul>
+      <li><a href="https://docs.python.org/zh-cn/3/tutorial/">Python 官方教程（中文）</a> —— 变量、类型、输入输出的权威说明，新手首选。</li>
+      <li><a href="https://docs.python.org/zh-cn/3/library/functions.html#print">Python 官方文档 · 内置函数 print</a> —— print 的用法与参数。</li>
+      <li><a href="https://docs.python.org/zh-cn/3/library/functions.html#input">Python 官方文档 · 内置函数 input</a> —— input 返回值是字符串的官方说明。</li>
+      <li><a href="https://docs.python.org/zh-cn/3/reference/lexical_analysis.html#f-strings">Python 官方文档 · f-string 格式化字符串</a> —— f-string 语法参考。</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">06</span>学习回顾自测 Quiz</h2>
+  <div class="qa"><details><summary>1. 用自己的话解释：为什么说 <code>=</code> 是"赋值"而不是"等于"？</summary><div class="ans"><b>参考答案：</b>因为 <code>age = 20</code> 是在执行"把 20 放进 age 盒子"这个动作，方向是从右往左，而不是在陈述"age 和 20 相等"。所以 <code>age = age + 1</code> 这个式子虽然数学上矛盾，程序里却是合法的——它表示"把 age 盒子的旧值加 1，再放回 age 盒子"。</div></details></div>
+  <div class="qa"><details><summary>2. 场景判断题：下面代码会报错吗？为什么？<br><code>age = input("年龄：")</code><br><code>print(age + 1)</code></summary><div class="ans"><b>参考答案：</b>会报错（TypeError）。因为 <code>input()</code> 返回的是字符串 <code>"20"</code>，字符串不能和整数 1 相加。应先转类型：<code>age = int(age)</code> 再 <code>print(age + 1)</code>，或用 <code>int(input(...))</code> 一步到位。</div></details></div>
+  <div class="qa"><details><summary>3. 深入理解题：下面两种写法，哪种更不容易出错？为什么？<br>A：<code>print("你" + str(age) + "岁")</code><br>B：<code>print(f"你 {age} 岁")</code></summary><div class="ans"><b>参考答案：</b>B 更稳。A 需要手动 <code>str()</code> 转换，漏转就会报类型错误；B 的 f-string 会自动把变量转成合适的字符串塞进去，代码更短、更不易错，是官方推荐写法。</div></details></div>
+
+  <div class="foot">由 concept-learning-skill 生成 · Python 基础 4 课系列 · 第 1/4 课 · 六段式结构 · 来源链接见第五章</div>
+  <button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</div>
+</body>
+</html>
