@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WELCOME TO MY MOON - 新闻传播专业学生个人作品集" />
+  <title>WELCOME TO MY MOON · 个人作品集</title>
+
+  <!-- 英文字体：圆润清新，贴合韩系便签风格 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== 背景装饰 ==================== -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="dot dot-a"></span>
+    <span class="dot dot-b"></span>
+    <span class="dot dot-c"></span>
+    <span class="dot dot-d"></span>
+    <span class="heart heart-a">♥</span>
+    <span class="heart heart-b">♡</span>
+  </div>
+
+  <!-- ==================== 顶部导航 ==================== -->
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <span class="brand-moon">☾</span>
+      <span class="brand-text">MY MOON</span>
+    </a>
+    <nav class="nav" id="siteNav">
+      <a href="#about">About</a>
+      <a href="#vision">Vision</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ==================== 1. 首页封面 ==================== -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <div class="hero-head reveal">
+          <span class="eyebrow"><span class="eyebrow-star">✦</span> WELCOME TO MY MOON <span class="eyebrow-star">✦</span></span>
+          <h1 class="hero-title">Portfolio</h1>
+          <p class="hero-subtitle">个人作品集</p>
+        </div>
+
+        <!-- 页面中间的 Q 版卡通女生 -->
+        <div class="hero-visual reveal">
+          <div class="hero-blob"></div>
+          <img src="assets/moon-girl.png" alt="Q版卡通女生插画" class="hero-girl" />
+          <span class="float-heart fh-1">♥</span>
+          <span class="float-heart fh-2">♡</span>
+          <span class="float-spark">✦</span>
+          <span class="float-dot fd-1"></span>
+          <span class="float-dot fd-2"></span>
+        </div>
+
+        <div class="hero-info reveal">
+          <h2 class="hero-name">你的名字</h2>
+          <p class="hero-intro">新闻传播专业学生 · 用文字与画面记录真实<br />也喜欢把小小的想法，做成能看见的东西。</p>
+          <div class="hero-tags">
+            <span>课程作业</span><span>非虚构稿件</span><span>融媒体作品</span><span>互动 H5</span>
+          </div>
+        </div>
+
+        <!-- 便签卡片按钮 -->
+        <div class="hero-actions reveal">
+          <button class="sticky-btn sticky-resume" data-action="resume">
+            <span class="sticky-tape"></span>
+            <span class="sticky-corner"></span>
+            <span class="sticky-icon">📄</span>
+            <span class="sticky-label">Resume</span>
+            <span class="sticky-sub">简历入口</span>
+          </button>
+          <button class="sticky-btn sticky-demo" data-action="demo">
+            <span class="sticky-tape"></span>
+            <span class="sticky-corner"></span>
+            <span class="sticky-icon">🎀</span>
+            <span class="sticky-label">Demo</span>
+            <span class="sticky-sub">作品展示</span>
+          </button>
+          <button class="sticky-btn sticky-skills" data-action="skills">
+            <span class="sticky-tape"></span>
+            <span class="sticky-corner"></span>
+            <span class="sticky-icon">✿</span>
+            <span class="sticky-label">Skills</span>
+            <span class="sticky-sub">技能气泡</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>向下滚动</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. About Me ==================== -->
+    <section id="about" class="section about">
+      <div class="section-head reveal">
+        <span class="section-no">01 / ABOUT</span>
+        <h2 class="section-title">About Me <span class="title-heart">♥</span></h2>
+        <div class="dashed-divider"></div>
+      </div>
+
+      <div class="about-grid">
+        <!-- 拍立得相框：替换 img 的 src 即可换成你的照片 -->
+        <div class="polaroid reveal">
+          <div class="polaroid-photo">
+            <div class="photo-placeholder">
+              <span class="ph-icon">▧</span>
+              <span>在这里放照片</span>
+              <small>替换 assets 里的图片或 img 的 src</small>
+            </div>
+            <!-- 换成照片时，删除上面的占位框，取消下面注释：
+                 <img src="assets/my-photo.jpg" alt="我的照片" /> -->
+          </div>
+          <p class="polaroid-caption">a little bit of me ☾</p>
+        </div>
+
+        <div class="about-content reveal">
+          <div class="note-card">
+            <span class="note-corner"></span>
+            <h3 class="about-name">你好，我是你的名字</h3>
+            <p class="about-lead">新闻传播专业的一名普通大学生，<br />喜欢观察生活，也喜欢把看到的讲给别人听。</p>
+
+            <ul class="info-list">
+              <li><span class="info-key">学校</span><span class="info-val">[你的学校名称]</span></li>
+              <li><span class="info-key">专业</span><span class="info-val">新闻传播学类</span></li>
+              <li><span class="info-key">年级</span><span class="info-val">[你的年级]</span></li>
+              <li><span class="info-key">邮箱</span><span class="info-val">your.email@example.com</span></li>
+            </ul>
+
+            <p class="about-text">这里写一段简短的个人简介就好，比如：平时会写一些非虚构的小稿子，也做过融媒体和互动 H5 的课程作业。想把作品集当成一个慢慢更新的小本子，记录学过、做过、还在尝试的东西。</p>
+
+            <div class="skill-tags">
+              <span class="tag">新闻写作</span>
+              <span class="tag">内容策划</span>
+              <span class="tag">融媒体制作</span>
+              <span class="tag">H5 设计</span>
+              <span class="tag">视频剪辑</span>
+              <span class="tag">视觉排版</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. My Vision ==================== -->
+    <section id="vision" class="section vision">
+      <div class="section-head reveal">
+        <span class="section-no">02 / VISION</span>
+        <h2 class="section-title">My Vision <span class="title-heart">♡</span></h2>
+        <div class="dashed-divider"></div>
+      </div>
+
+      <div class="envelope-wrap reveal">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-letter">
+            <span class="letter-corner"></span>
+            <h3>写给看到这里的人</h3>
+            <p>为什么喜欢新闻传播？大概是因为它让我觉得，"认真听别人说话"和"把事情讲清楚"本身就是件很有分量、也很有温度的事。</p>
+            <p>我喜欢内容创作，喜欢把散落的采访、照片和细节，慢慢整理成一个能被读懂的故事；也喜欢视觉表达，一张图的排版、一个颜色的选择，都会改变别人看到它时的心情。</p>
+            <p>希望这个小小的作品集，能装下我当下的认真和一点点笨拙的成长。以后回头看，应该会很好笑，也很珍贵吧。</p>
+            <p class="letter-sign">— 你的名字</p>
+          </div>
+          <div class="envelope-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. Experience ==================== -->
+    <section id="experience" class="section experience">
+      <div class="section-head reveal">
+        <span class="section-no">03 / EXPERIENCE</span>
+        <h2 class="section-title">Experience <span class="title-heart">✦</span></h2>
+        <div class="dashed-divider"></div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">[时间]</span>
+            <h3>学习经历</h3>
+            <p>在这里写课程学习相关的经历，比如新闻采访、写作课程、融媒体创作课等。替换成你自己的内容就好。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">[时间]</span>
+            <h3>竞赛经历</h3>
+            <p>写参加过的比赛或团队项目。没有也不必硬凑，这块可以先留空，之后再补充。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-date">[时间]</span>
+            <h3>实践经历</h3>
+            <p>写实习、社团、校园媒体或社会实践等经历。同样用占位文字，之后替换成真实内容。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. Certificates ==================== -->
+    <section id="certificates" class="section certificates">
+      <div class="section-head reveal">
+        <span class="section-no">04 / CERTIFICATES</span>
+        <h2 class="section-title">Certificates <span class="title-heart">♥</span></h2>
+        <div class="dashed-divider"></div>
+      </div>
+
+      <div class="cert-grid">
+        <!-- 复制这个 card 就能增加证书；替换占位框为图片即可 -->
+        <div class="cert-card reveal">
+          <div class="cert-img photo-placeholder"><span class="ph-icon">▧</span><span>证书图片占位</span></div>
+          <p class="cert-name">证书 / 荣誉名称</p>
+          <p class="cert-meta">[颁发单位 · 时间]</p>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-img photo-placeholder"><span class="ph-icon">▧</span><span>证书图片占位</span></div>
+          <p class="cert-name">证书 / 荣誉名称</p>
+          <p class="cert-meta">[颁发单位 · 时间]</p>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-img photo-placeholder"><span class="ph-icon">▧</span><span>证书图片占位</span></div>
+          <p class="cert-name">证书 / 荣誉名称</p>
+          <p class="cert-meta">[颁发单位 · 时间]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. Projects ==================== -->
+    <section id="projects" class="section projects">
+      <div class="section-head reveal">
+        <span class="section-no">05 / PROJECTS</span>
+        <h2 class="section-title">My Projects <span class="title-heart">✿</span></h2>
+        <div class="dashed-divider"></div>
+        <p class="section-desc">这些是课程作业里做过的视频练习，点封面或「观看视频」就能在线播放。</p>
+      </div>
+
+      <!-- 分类筛选 -->
+      <div class="filter-bar reveal" id="filterBar">
+        <button class="filter-btn is-active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="writing">新闻写作</button>
+        <button class="filter-btn" data-filter="media">融媒体</button>
+        <button class="filter-btn" data-filter="h5">H5</button>
+        <button class="filter-btn" data-filter="contest">竞赛项目</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_01.jpg" alt="AI 画轴 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">AI 画轴</h3>
+            <p class="project-desc">用 AI 生成的画面配合画轴展开动效，做一段有中式美感的开场。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_01.mp4" data-title="AI 画轴" data-desc="用 AI 生成的画面配合画轴展开动效，做一段有中式美感的开场。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_02.jpg" alt="书籍荐读 · AI 开头 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">书籍荐读 · AI 开头</h3>
+            <p class="project-desc">书籍荐读视频的 AI 片头，用动态画面引出主题。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_02.mp4" data-title="书籍荐读 · AI 开头" data-desc="书籍荐读视频的 AI 片头，用动态画面引出主题。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_03.jpg" alt="优质字幕条 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">优质字幕条</h3>
+            <p class="project-desc">一组不同样式的字幕条动效练习，重点在节奏和可读性。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_03.mp4" data-title="优质字幕条" data-desc="一组不同样式的字幕条动效练习，重点在节奏和可读性。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_04.jpg" alt="作品混剪 30 秒 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">作品混剪 30 秒</h3>
+            <p class="project-desc">把之前的几个片段剪成一支 30 秒的混剪，练习镜头衔接。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_04.mp4" data-title="作品混剪 30 秒" data-desc="把之前的几个片段剪成一支 30 秒的混剪，练习镜头衔接。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_05.jpg" alt="多图位移 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">多图位移</h3>
+            <p class="project-desc">多张图片错位移动的动效，练习画面的层次感。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_05.mp4" data-title="多图位移" data-desc="多张图片错位移动的动效，练习画面的层次感。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_06.jpg" alt="新闻传播学院 AI 宣传开头 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">新闻传播学院 AI 宣传开头</h3>
+            <p class="project-desc">给学院宣传视频做的 AI 风格片头。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_06.mp4" data-title="新闻传播学院 AI 宣传开头" data-desc="给学院宣传视频做的 AI 风格片头。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_07.jpg" alt="画轴展开 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">画轴展开</h3>
+            <p class="project-desc">画轴从中间向两侧展开的动效，做画面转场用。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_07.mp4" data-title="画轴展开" data-desc="画轴从中间向两侧展开的动效，做画面转场用。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_08.jpg" alt="节目导视 2 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">节目导视 2</h3>
+            <p class="project-desc">节目导视包装的一版练习，练习信息层级和动效配合。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_08.mp4" data-title="节目导视 2" data-desc="节目导视包装的一版练习，练习信息层级和动效配合。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_09.jpg" alt="静态字幕 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">静态字幕</h3>
+            <p class="project-desc">静态字幕排版练习，关注字体、位置和停留节奏。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_09.mp4" data-title="静态字幕" data-desc="静态字幕排版练习，关注字体、位置和停留节奏。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_10.jpg" alt="字幕条设计 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">字幕条设计</h3>
+            <p class="project-desc">一版简洁的字幕条视觉设计。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_10.mp4" data-title="字幕条设计" data-desc="一版简洁的字幕条视觉设计。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_11.jpg" alt="字体效果 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">字体效果</h3>
+            <p class="project-desc">字体动效的一组尝试，练习字体的出现方式。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_11.mp4" data-title="字体效果" data-desc="字体动效的一组尝试，练习字体的出现方式。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_12.jpg" alt="课程作品合集 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">课程作品合集</h3>
+            <p class="project-desc">一节课程作业的完整作品，整合了前面练过的几种效果。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_12.mp4" data-title="课程作品合集" data-desc="一节课程作业的完整作品，整合了前面练过的几种效果。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="media">
+          <div class="project-cover">
+            <img src="assets/covers/cover_13.jpg" alt="书籍荐读 封面" loading="lazy" />
+            <span class="play-badge">▶ 点击播放</span>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">融媒体 · 视频</span>
+            <h3 class="project-title">书籍荐读</h3>
+            <p class="project-desc">书籍荐读视频的完整版本。</p>
+            <button class="detail-btn video-btn" data-video="assets/videos/video_13.mp4" data-title="书籍荐读" data-desc="书籍荐读视频的完整版本。">观看视频 <span>→</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 7. More Projects ==================== -->
+    <section id="more" class="section more">
+      <div class="more-card reveal">
+        <span class="note-corner"></span>
+        <span class="more-star">✦</span>
+        <h2>还有更多作品</h2>
+        <p>这里可以先放一句话，或者之后补一个链接到你的网盘 / 其他作品页。<br />现在先留个入口，等作品整理好再放上来。</p>
+        <a class="more-btn" href="#projects" id="moreBtn">回到作品区看看 <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- ==================== 8. Thank You ==================== -->
+    <section id="contact" class="section thankyou">
+      <div class="thankyou-inner reveal">
+        <span class="ty-star ty-star-1">✦</span>
+        <span class="ty-star ty-star-2">✧</span>
+        <h2>Thank You</h2>
+        <p class="ty-sub">谢谢你看到这里 ♥</p>
+        <div class="dashed-divider short"></div>
+        <p class="ty-text">如果你也想聊聊新闻、内容或者任何有意思的事，欢迎给我写信。</p>
+        <div class="contact-pills">
+          <a class="contact-pill" href="mailto:your.email@example.com">✉ &nbsp;your.email@example.com</a>
+          <a class="contact-pill" href="#home">☾ &nbsp;回到顶部</a>
+        </div>
+        <p class="ty-note">* 发布前请把邮箱换成你自己的，且不要放手机号、住址等敏感信息。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> MY MOON · 个人作品集</p>
+    <p>Made with ♥ and a little bit of lavender</p>
+  </footer>
+
+  <!-- ==================== 弹窗 ==================== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="关闭">×</button>
+      <span class="note-corner"></span>
+      <h3 id="modalTitle">标题</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
