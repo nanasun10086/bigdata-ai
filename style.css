@@ -22,7 +22,7 @@
   --shadow:       0 10px 30px rgba(142, 122, 181, .08);
   --shadow-sm:    0 4px 16px rgba(142, 122, 181, .07);
   --radius:       18px;
-  --font-en:      'Quicksand', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-en:      'Trebuchet MS', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-cn:      'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
 }
 
